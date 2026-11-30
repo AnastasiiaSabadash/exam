@@ -7,7 +7,9 @@ n = 5
 
 
 def calc_sum(count):
-    return count * (count + 1)
+    a1 = 2
+    d = 2
+    return ((2 * a1 + d * (count - 1)) / 2) * count
 
 
 @app.route("/")
