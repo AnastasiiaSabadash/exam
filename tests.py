@@ -1,19 +1,15 @@
 import unittest
-import app as tested_app
+from app import app, calc_sum
 
 
-class FlaskAppTests(unittest.TestCase):
+class TestProg(unittest.TestCase):
+    def test_calc(self):
+        self.assertEqual(calc_sum(5), 30)
 
-    def setUp(self):
-        self.app = tested_app.app.test_client()
-
-    def test_hello_world(self):
-        response = self.app.get("/")
-        self.assertEqual(response.status_code, 200)
-        self.assertIn(
-            b"Hello world!",
-            response.data,
-        )
+    def test_home(self):
+        resp = app.test_client().get("/")
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("30", resp.get_data(as_text=True))
 
 
 if __name__ == "__main__":
